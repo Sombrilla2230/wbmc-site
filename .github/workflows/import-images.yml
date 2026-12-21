@@ -20,10 +20,12 @@ jobs:
           grep -v '^#' tools/images.txt | grep -v '^\s*$' | while IFS='|' read -r url path width; do
             mkdir -p "$(dirname "$path")"
             curl -fsSL --retry 3 "$url" -o /tmp/src
+            flat=""
+            case "$path" in *.jpg) flat="-background white -flatten" ;; esac
             if [ "$width" != "0" ]; then
-              convert /tmp/src -auto-orient -strip -resize "${width}x>" -quality 80 -interlace Plane "$path"
+              convert /tmp/src $flat -auto-orient -strip -resize "${width}x>" -quality 80 -interlace Plane "$path"
             else
-              convert /tmp/src -strip -quality 90 "$path"
+              convert /tmp/src $flat -strip -quality 90 "$path"
             fi
             echo "$path $(identify -format '%wx%h' "$path") $(stat -c%s "$path") bytes"
           done
