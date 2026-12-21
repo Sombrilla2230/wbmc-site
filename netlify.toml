@@ -1,0 +1,70 @@
+[build]
+  publish = "."
+
+# Old WordPress addresses -> new pages (keeps Google rankings and old links working)
+[[redirects]]
+  from = "/our-services/*"
+  to = "/services"
+  status = 301
+[[redirects]]
+  from = "/our-fees/*"
+  to = "/fees"
+  status = 301
+[[redirects]]
+  from = "/meet-the-team/*"
+  to = "/team"
+  status = 301
+[[redirects]]
+  from = "/join-the-team/*"
+  to = "/careers"
+  status = 301
+[[redirects]]
+  from = "/about-us/*"
+  to = "/about"
+  status = 301
+[[redirects]]
+  from = "/our-medical-centre/*"
+  to = "/about"
+  status = 301
+[[redirects]]
+  from = "/contact-us/*"
+  to = "/contact"
+  status = 301
+[[redirects]]
+  from = "/privacy-policy/*"
+  to = "/privacy"
+  status = 301
+[[redirects]]
+  from = "/latest-medical-news/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/general-health/*"
+  to = "/services#general"
+  status = 301
+[[redirects]]
+  from = "/womens-health/*"
+  to = "/services#women"
+  status = 301
+[[redirects]]
+  from = "/infusion-clinic/*"
+  to = "/services#infusion"
+  status = 301
+[[redirects]]
+  from = "/careers/*"
+  to = "/careers"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; frame-ancestors 'self'"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

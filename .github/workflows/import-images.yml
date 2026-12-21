@@ -1,0 +1,37 @@
+# One-off: copies the clinic's photos from the old WordPress site into this repo,
+# resized for the web. Run it from the Actions tab (or it runs when tools/images.txt changes).
+name: Import images from old site
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/images.txt", ".github/workflows/import-images.yml"]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ImageMagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+      - name: Download and resize
+        run: |
+          set -euo pipefail
+          grep -v '^#' tools/images.txt | grep -v '^\s*$' | while IFS='|' read -r url path width; do
+            mkdir -p "$(dirname "$path")"
+            curl -fsSL --retry 3 "$url" -o /tmp/src
+            if [ "$width" != "0" ]; then
+              convert /tmp/src -auto-orient -strip -resize "${width}x>" -quality 80 -interlace Plane "$path"
+            else
+              convert /tmp/src -strip -quality 90 "$path"
+            fi
+            echo "$path $(identify -format '%wx%h' "$path") $(stat -c%s "$path") bytes"
+          done
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/img
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Import clinic images from old site"
+          git push
