@@ -497,3 +497,14 @@ button.linkish:hover { color: var(--navy); text-decoration: underline; }
   .task { padding: var(--space-3); }
   .hero-card { display: none; }
 }
+
+/* Dark feature boxes (home) */
+.tasks--dark { background: #23557f; border-color: var(--navy); }
+.tasks--dark .task { background: var(--navy); transition: background-color .15s ease; }
+.tasks--dark .task:hover { background: #0a4677; }
+.tasks--dark .task h3 { color: #fff; }
+.tasks--dark .task p { color: #c3d6e5; }
+.tasks--dark .task-icon { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.45); }
+.tasks--dark .task-icon svg { stroke-width: 1.6; }
+.tasks--dark a, .tasks--dark .text-link { color: var(--teal); }
+.tasks--dark a:hover, .tasks--dark .text-link:hover { color: #fff; }
