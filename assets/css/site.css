@@ -599,3 +599,6 @@ button.linkish:hover { color: var(--navy); text-decoration: underline; }
   .hero-panel .tasks--dark .task h3 { font-size: 1rem; }
   .hero-panel .tasks--dark .task-icon { width: 2.2rem; height: 2.2rem; margin-bottom: .25rem; }
 }
+.page-head--wide { grid-template-columns: 1fr 28rem; }
+.page-head--wide img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
+@media (max-width: 860px) { .page-head--wide { grid-template-columns: 1fr; } }
