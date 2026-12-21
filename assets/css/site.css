@@ -541,3 +541,11 @@ button.linkish:hover { color: var(--navy); text-decoration: underline; }
   .hero-media::before { width: 14rem; left: auto; right: -4rem; bottom: -4rem; }
   .page-head::after { width: 9rem; right: -2rem; opacity: .8; }
 }
+
+.banner { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 55%; border-radius: var(--radius-lg); margin-bottom: var(--space-5); background: var(--line); }
+@media (max-width: 760px) { .banner { aspect-ratio: 16 / 10; } }
+.page-head--media { display: grid; grid-template-columns: 1fr 22rem; gap: var(--space-5); align-items: center; }
+.page-head--media::after { display: none; }
+.page-head--media img { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; object-position: 60% 30%; border-radius: var(--radius-lg); }
+@media (max-width: 860px) { .page-head--media { grid-template-columns: 1fr; } .page-head--media img { aspect-ratio: 16 / 10; } }
+.service-photo { margin-top: var(--space-3); border-radius: var(--radius); width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
