@@ -508,3 +508,36 @@ button.linkish:hover { color: var(--navy); text-decoration: underline; }
 .tasks--dark .task-icon svg { stroke-width: 1.6; }
 .tasks--dark a, .tasks--dark .text-link { color: var(--teal); }
 .tasks--dark a:hover, .tasks--dark .text-link:hover { color: #fff; }
+
+/* Logo mark (leaf cross) as a quiet watermark */
+.hero, .hero-media, .page-head, .cta-band, .site-footer { position: relative; isolation: isolate; }
+.hero, .site-footer, .cta-band { overflow: hidden; }
+.hero-media::before, .page-head::after, .cta-band::after, .site-footer::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  -webkit-mask: url("../img/mark.svg") center / contain no-repeat;
+          mask: url("../img/mark.svg") center / contain no-repeat;
+}
+/* Hero: soft teal mark rising behind the photo */
+.hero-media::before {
+  width: 22rem; aspect-ratio: 1; right: -7.5rem; bottom: -6.5rem;
+  background: var(--teal-wash);
+}
+/* Inner page headers: small mark at the right */
+.page-head::after {
+  width: 15rem; aspect-ratio: 1; right: 0; top: 50%; transform: translateY(-45%);
+  background: var(--teal-wash);
+}
+/* Booking band: white mark cropped off the corner */
+.cta-band::after {
+  width: 22rem; aspect-ratio: 1; right: -4rem; bottom: -7rem;
+  background: rgba(255,255,255,.07);
+}
+/* Footer: large mark cropped off the left */
+.site-footer::before {
+  width: 34rem; aspect-ratio: 1; left: -10rem; bottom: -12rem;
+  background: rgba(255,255,255,.035);
+}
+@media (max-width: 860px) {
+  .hero-media::before { width: 14rem; left: auto; right: -4rem; bottom: -4rem; }
+  .page-head::after { width: 9rem; right: -2rem; opacity: .8; }
+}

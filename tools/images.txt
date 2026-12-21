@@ -26,4 +26,3 @@ https://wbmc.au/wp-content/uploads/2025/01/caroline.jpg|assets/img/team/caroline
 https://wbmc.au/wp-content/uploads/2025/01/namrata.jpg|assets/img/team/namrata-kumar.jpg|700
 https://wbmc.au/wp-content/uploads/2026/07/jacqueline.jpg|assets/img/team/jacqueline-higgins.jpg|700
 https://wbmc.au/wp-content/uploads/2025/02/image.png|assets/img/team/ashley-horrigan.jpg|700
-https://wbmc.au/wp-content/uploads/2024/09/favicon-retina.png|tools/mark-src.png|0
