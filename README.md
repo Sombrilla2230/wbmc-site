@@ -8,3 +8,7 @@ Static HTML site, hosted on Netlify. No build step: Netlify publishes this folde
 - Contact form uses Netlify Forms (form name `contact`). Set the notification email in Netlify > Forms.
 - Old WordPress URLs are redirected in `netlify.toml`.
 - `tools/images.txt` + the "Import images from old site" GitHub Action copied the clinic photos from the old site.
+
+## Preview status
+
+This site is a demo and is not live. Every page has a preview banner (marked `PREVIEW BANNER`) and a `noindex` tag. Before launching it on the clinic's domain, remove the banner from every page and the `noindex` tag from every page except `404.html` and `thanks.html`.
